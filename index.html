@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vowel Counter</title>
+</head>
+<body>
+  <div>
+    <form onsubmit="calVowels(); return false;" >
+      <div>
+        <div><label for="input">Enter Something:</label></div>
+        <input type="text" name="input" id="input">
+      </div>
+      <button type="submit" >Caclculate Vowels</button>
+    </form>
+    <div>
+      <p id="result"></p>
+    </div>
+  </div>
+  <script>
+ function calVowels()
+ {
+   const input =document.getElementById('input').value;
+   const result = input.toLowerCase().match(/[aeiou]/g);
+   const count= result? result.length:0;
+   document.getElementById('result').textContent=`The number of vowels are ${count}`;
+ }
+  </script>
+</body>
+</html>
